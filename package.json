@@ -1,0 +1,8 @@
+{
+  "name": "ira-water-v9",
+  "version": "9.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node site-v9/build.cjs"
+  }
+}
