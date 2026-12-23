@@ -37,3 +37,52 @@
  .ira-soft,.ira-soft.ira-pending,.ira-soft.ira-visible{opacity:1!important;transform:none!important;transition:none!important;}
  .btn,.link,.nav a,.ico-badge,.arrow,:where(.sec article,.sec .card,.sec figure) img{transition:none!important;}
 }
+
+
+/* CTAs: logo green is the default action accent; blue on hover. */
+.btn-blue,
+button.btn-blue,
+a.btn-blue {
+  background:var(--ira-green);
+  color:#18344c;
+  border-color:var(--ira-green);
+  box-shadow:0 12px 26px -17px rgba(70,120,35,.46);
+}
+.btn-blue:hover,button.btn-blue:hover,a.btn-blue:hover,
+.btn-blue:focus-visible{
+  background:var(--cobalt-2);
+  border-color:var(--cobalt-2);
+  color:#fff;
+  box-shadow:0 12px 28px -18px rgba(10,82,185,.58);
+}
+.btn-line:hover{border-color:var(--ira-green);background:#f1f8e8;}
+.nav .expert{transition:background-color .3s,color .3s,border-color .3s,transform .3s;}
+.nav .expert:hover,.nav .expert:focus-visible{
+  background:var(--cobalt-2);border-color:var(--cobalt-2);color:#fff;
+  transform:translateY(-1px);
+}
+
+/* Header contacts: compact labels on desktop; tap-friendly icons on narrower screens. */
+.ira-header-contacts{
+  position:relative;z-index:1;display:flex;align-items:center;gap:10px;
+  padding-top:var(--npt,10px);flex:0 0 auto;
+}
+.ira-header-contacts a{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:34px;padding:5px 7px;color:var(--nc,#fff);
+  font-size:12px;line-height:1.15;text-decoration:none;white-space:nowrap;
+  border-radius:8px;transition:color .25s,background-color .25s,transform .25s;
+}
+.ira-header-contacts a:hover{color:var(--ira-green);transform:translateY(-1px);}
+.ira-header-contacts svg{width:15px;height:15px;flex:0 0 15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.ira-header-contacts .ira-contact-label{display:none;}
+@media(min-width:1440px){.ira-header-contacts .ira-contact-label{display:inline;}}
+@media(max-width:1020px){
+  .ira-header-contacts{margin-left:auto;padding-top:var(--npt,10px);gap:3px;}
+  .ira-header-contacts a{min-height:42px;min-width:38px;padding:8px;}
+  .ira-header-contacts svg{width:18px;height:18px;flex-basis:18px;}
+}
+.ira-menu-contacts{display:flex;flex-wrap:wrap;gap:10px 20px;margin:8px 0 18px;}
+.ira-menu-contacts a{font-size:15px;color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35);padding:5px 0;}
+.ira-menu-contacts a:hover{color:#b7e77b;border-color:#b7e77b;}
+@media(prefers-reduced-motion:reduce){.ira-header-contacts a,.nav .expert{transition:none!important;transform:none!important;}}
