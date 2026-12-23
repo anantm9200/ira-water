@@ -185,16 +185,30 @@ footer .wrap, .sec .wrap { padding-inline: 3%; }
 @media(hover:hover) and (pointer:fine){
   .btn-blue:hover{transform:none!important;}
 }
-/* Layered hero photos: transitions leave original overlay and all copy untouched. */
-.cover .ira-hero-slide {
+/* Leftward cinematic carousel, with the original first cover preserved. */
+.cover .ira-hero-track {
+  position:absolute;inset:0;width:100%;height:100%;overflow:hidden;
+  z-index:0;isolation:isolate;pointer-events:none;
+}
+.cover .ira-hero-frame {
+  position:absolute;inset:0;overflow:hidden;
+  transform:translate3d(100%,0,0);opacity:1;
+  transition:transform 1.2s cubic-bezier(.5,.02,.17,1);
+  will-change:transform;pointer-events:none;
+}
+.cover .ira-hero-frame.is-current {transform:translate3d(0,0,0);}
+.cover .ira-hero-frame.is-left {transform:translate3d(-100%,0,0);}
+.cover .ira-hero-frame img {
   position:absolute;inset:-6% 0 0;width:100%;height:112%;
-  object-fit:cover;object-position:center;
-  z-index:0;opacity:0;
-  transition:opacity 1.45s ease-in-out,transform 8s linear;
-  transform:scale(1.025);
-  pointer-events:none;
+  display:block;object-fit:cover;object-position:50% 50%;
+  max-width:none;opacity:1!important;
 }
-.cover .ira-hero-slide.ira-show {opacity:1;transform:scale(1);}
-@media(prefers-reduced-motion:reduce) {
-  .cover .ira-hero-slide {transition:none!important;transform:none!important;}
+.cover .ira-hero-frame:first-child img {object-position:58% 50%;}
+/* Existing hero gradient and hero typography stay above every slide. */
+.cover::before {z-index:1;}
+.cover-in,.cover-card {z-index:2;}
+@media (prefers-reduced-motion:reduce) {
+  .cover .ira-hero-frame {transition:none!important;will-change:auto;}
 }
+/* Decorative photos use licensed stock; project comparisons and awards
+   retain their documentary imagery to avoid misrepresenting results. */
