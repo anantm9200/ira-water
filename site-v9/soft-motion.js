@@ -54,43 +54,76 @@
   }
 })();
 
-/* The V9 original hero image remains the first slide. Other slides use
-   the page's existing water project photography, not external stock. */
+/* Keep the existing cover as slide one; use curated water-sector
+   stock photography for all subsequent slides. Horizontal movement only. */
 (() => {
  const cover=document.querySelector('.cover');
- const first=document.querySelector('.cover #photo');
- if(!cover || !first)return;
- const sources=[
-   ...document.querySelectorAll('#services .fcard img, #how figure img, #impact .ba img, #purpose figure img')
- ].map(x=>({src:x.getAttribute('src'),alt:x.getAttribute('alt')||''}))
-  .filter(x=>x.src && !/^(#|javascript:)/i.test(x.src) && x.src!==first.getAttribute('src'));
- const unique=[...new Map(sources.map(x=>[x.src,x])).values()].slice(0,3);
- if(!unique.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const images=[first];
- for(const data of unique){
+ const first=document.getElementById('photo');
+ if(!cover||!first||cover.querySelector('.ira-hero-track'))return;
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+ if(reduced.matches)return;
+ const photos=[
+   {src:'https://images.unsplash.com/photo-1533163238111-4a7ced54f2e4?auto=format&fit=crop&w=2400&q=84',alt:'Aerial view of water treatment tanks',position:'center'},
+   {src:'https://images.unsplash.com/photo-1761201509055-30c04b68901c?auto=format&fit=crop&w=2400&q=84',alt:'Water conservation reservoir in a green landscape',position:'center'},
+   {src:'https://images.unsplash.com/photo-1774789599304-cca1e1ffbb95?auto=format&fit=crop&w=2400&q=84',alt:'Water treatment infrastructure in open fields',position:'center'}
+ ];
+ const track=document.createElement('div');track.className='ira-hero-track';
+ first.parentElement.insertBefore(track,first);
+ const original=document.createElement('div');original.className='ira-hero-frame is-current';
+ track.appendChild(original);original.appendChild(first);
+ const frames=[original];
+ for(const data of photos){
+   const frame=document.createElement('div');frame.className='ira-hero-frame';
    const img=document.createElement('img');
-   img.src=data.src;img.alt='';img.setAttribute('aria-hidden','true');
-   img.className='ira-hero-slide';
-   img.decoding='async';
-   cover.insertBefore(img,first.nextSibling);
-   images.push(img);
+   img.alt='';img.setAttribute('aria-hidden','true');img.decoding='async';img.loading='eager';
+   img.style.objectPosition=data.position;
+   img.src=data.src;
+   frame.appendChild(img);track.appendChild(frame);frames.push(frame);
  }
- let active=0;
- function setActive(next){
-   const old=images[active],incoming=images[next];
-   if(old!==first)old.classList.remove('ira-show');
-   if(incoming!==first)incoming.classList.add('ira-show');
-   first.style.opacity=next===0?'1':'0';
-   active=next;
+ let current=0,locked=false;
+ function advance(){
+   if(locked||document.hidden||reduced.matches)return;
+   const upcoming=(current+1)%frames.length;
+   const from=frames[current],to=frames[upcoming];
+   locked=true;
+   to.style.transition='none';
+   to.classList.remove('is-current','is-left');
+   void to.offsetWidth;
+   to.style.transition='';
+   requestAnimationFrame(()=>{
+     from.classList.remove('is-current');from.classList.add('is-left');
+     to.classList.add('is-current');
+     window.setTimeout(()=>{
+       from.classList.remove('is-left');
+       from.style.transition='none';
+       void from.offsetWidth;
+       from.style.transition='';
+       current=upcoming;locked=false;
+     },1270);
+   });
  }
- let timer;
- function start(){
-   if(timer || document.hidden || window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-   timer=setInterval(()=>setActive((active+1)%images.length),6500);
- }
- function stop(){if(timer){clearInterval(timer);timer=null;}}
- document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start();});
- start();
+ let timer=window.setInterval(advance,7000);
+ document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){window.clearInterval(timer);timer=null;}
+  else if(!timer)timer=window.setInterval(advance,7000);
+ });
+})();
+
+/* Use quality stock imagery for decorative homepage photography only.
+   Actual award ceremonies and before/after project evidence are left intact. */
+(() => {
+ const urls=[
+  'https://images.unsplash.com/photo-1774789599304-cca1e1ffbb95?auto=format&fit=crop&w=1500&q=82',
+  'https://images.unsplash.com/photo-1533163238111-4a7ced54f2e4?auto=format&fit=crop&w=1500&q=82',
+  'https://images.unsplash.com/photo-1761201509055-30c04b68901c?auto=format&fit=crop&w=1500&q=82'
+ ];
+ const decorative=[...document.querySelectorAll('#services .fcard img, #how .side figure img')];
+ decorative.forEach((img,i)=>{
+  const url=urls[i%urls.length];
+  if(img.src===url)return;
+  img.src=url;img.removeAttribute('srcset');img.loading='lazy';
+  img.alt=['Water treatment infrastructure','Water management facility','Water reservoir landscape'][i%3]+' — illustrative stock photo';
+ });
 })();
 /* Mark header scrolled to keep logo, nav and contact shortcuts aligned. */
 (() => {
