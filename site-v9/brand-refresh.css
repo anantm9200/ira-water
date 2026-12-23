@@ -1,0 +1,39 @@
+/* IRA Water V9: restrained brand refresh, 23 Dec 2026.
+   Original checksum-verified HTML remains untouched.
+   Reference green sampled from supplied IRA logo: #92C753. */
+:root{
+  --ira-green:#92c753;
+  --ira-green-deep:#527e2e;
+  --cobalt:#0a52b9;
+  --cobalt-2:#1769d9;
+  --sky:#bce3f8;
+  --sky-2:#ebf7ff;
+  --tint:#f7faff;
+}
+::selection{background:rgba(146,199,83,.28);}
+.label{color:var(--ira-green-deep);}
+.label::before{background:var(--ira-green);height:2px;}
+.dark .label{color:#b7e77b;}
+.dark .label::before{background:var(--ira-green);}
+.ico-badge{background:#f0f8e8;color:var(--ira-green-deep);}
+.nav a::after{background:var(--ira-green);}
+.sheet li a::before{color:#b7e77b;}
+.btn-blue{box-shadow:0 16px 30px -16px rgba(10,82,185,.62);}
+.btn-blue:hover{background:var(--cobalt-2);}
+.btn,.link,.nav a,.ico-badge,.arrow{transition-duration:.38s;}
+@media (hover:hover) and (pointer:fine){
+  .link:hover{color:var(--ira-green-deep);}
+  .btn:hover{transform:translateY(-2px);}
+  .ico-badge{transition:transform .6s cubic-bezier(.22,.68,.16,1),background-color .4s;}
+  :where(.sec article,.sec .card,.sec figure):hover > .ico-badge{transform:translateY(-3px);}
+  :where(.sec article,.sec .card,.sec figure):has(img){overflow:clip;}
+  :where(.sec article,.sec .card,.sec figure) img{transition:transform 1.15s cubic-bezier(.22,.68,.16,1);}
+  :where(.sec article,.sec .card,.sec figure):hover img{transform:scale(1.025);}
+}
+.ira-soft{transition:opacity .85s cubic-bezier(.22,.68,.16,1),transform .85s cubic-bezier(.22,.68,.16,1);will-change:auto;}
+.ira-soft.ira-pending{opacity:.72;transform:translateY(13px);}
+.ira-soft.ira-visible{opacity:1;transform:none;}
+@media (prefers-reduced-motion:reduce){
+ .ira-soft,.ira-soft.ira-pending,.ira-soft.ira-visible{opacity:1!important;transform:none!important;transition:none!important;}
+ .btn,.link,.nav a,.ico-badge,.arrow,:where(.sec article,.sec .card,.sec figure) img{transition:none!important;}
+}
