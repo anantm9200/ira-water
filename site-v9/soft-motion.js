@@ -53,3 +53,48 @@
     mobile.prepend(contact);
   }
 })();
+
+/* The V9 original hero image remains the first slide. Other slides use
+   the page's existing water project photography, not external stock. */
+(() => {
+ const cover=document.querySelector('.cover');
+ const first=document.querySelector('.cover #photo');
+ if(!cover || !first)return;
+ const sources=[
+   ...document.querySelectorAll('#services .fcard img, #how figure img, #impact .ba img, #purpose figure img')
+ ].map(x=>({src:x.getAttribute('src'),alt:x.getAttribute('alt')||''}))
+  .filter(x=>x.src && !/^(#|javascript:)/i.test(x.src) && x.src!==first.getAttribute('src'));
+ const unique=[...new Map(sources.map(x=>[x.src,x])).values()].slice(0,3);
+ if(!unique.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const images=[first];
+ for(const data of unique){
+   const img=document.createElement('img');
+   img.src=data.src;img.alt='';img.setAttribute('aria-hidden','true');
+   img.className='ira-hero-slide';
+   img.decoding='async';
+   cover.insertBefore(img,first.nextSibling);
+   images.push(img);
+ }
+ let active=0;
+ function setActive(next){
+   const old=images[active],incoming=images[next];
+   if(old!==first)old.classList.remove('ira-show');
+   if(incoming!==first)incoming.classList.add('ira-show');
+   first.style.opacity=next===0?'1':'0';
+   active=next;
+ }
+ let timer;
+ function start(){
+   if(timer || document.hidden || window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+   timer=setInterval(()=>setActive((active+1)%images.length),6500);
+ }
+ function stop(){if(timer){clearInterval(timer);timer=null;}}
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start();});
+ start();
+})();
+/* Mark header scrolled to keep logo, nav and contact shortcuts aligned. */
+(() => {
+ const hdr=document.getElementById('hdr');if(!hdr)return;
+ const update=()=>hdr.classList.toggle('ira-scrolled',window.scrollY>140);
+ window.addEventListener('scroll',update,{passive:true});update();
+})();
