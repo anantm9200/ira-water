@@ -109,3 +109,92 @@ a.btn-blue {
 }
 /* Keep footer and section outer containers on the same horizontal grid. */
 footer .wrap, .sec .wrap { padding-inline: 3%; }
+
+/* 2026-12-23: typography, alignment and interaction refinements */
+@media(min-width:960px) {
+  .cover h1 {
+    font-size:clamp(2.45rem,3.7vw,4.15rem);
+    max-width:none;
+    white-space:nowrap;
+    letter-spacing:-.035em;
+  }
+  .cover h1 em {display:block;white-space:nowrap;}
+  .cover p { max-width:78ch; font-size:clamp(1.05rem,1.28vw,1.2rem); }
+}
+@media(min-width:960px) and (max-width:1150px) {
+  .cover h1 {font-size:3.45vw;}
+}
+/* Consistent 3% start for section headings, images and carousel controls. */
+#recognition > .wrap,
+#recognition .gal-wrap > .wrap {padding-inline:3%;}
+#recognition .gal {
+  scroll-padding-inline:3%;
+  padding-left:3%;
+  padding-right:3%;
+}
+#impact .ba {
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  aspect-ratio:16/9;
+  margin-inline:0;
+}
+#impact .ptabs {width:100%;}
+/* Compliance callout uses the green from the Ira identity. */
+.shield {
+  background:#92c753;
+  color:#173b35;
+}
+.shield b,.shield span,.shield .ico,.shield .shd p {color:#173b35;}
+.shield::before,.shield::after {background:rgba(23,59,53,.25);}
+.shield .shc i {color:#173b35;border-color:rgba(23,59,53,.4);}
+.shield:hover {box-shadow:none;background:#9ed361;}
+/* Prevent changing challenge descriptions from resizing the right panel. */
+@media(min-width:960px) {
+  .prob {align-items:stretch;}
+  .prob .way {
+    height:100%;
+    min-height:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+  }
+  .prob #way-body {min-height:280px;display:flex;flex-direction:column;justify-content:flex-end;}
+  .prob #way-body .wsen {min-height:3.1em;max-width:55ch;}
+  .prob #way-body .wsv {min-height:86px;}
+  .prob .ctarow {flex-shrink:0;}
+}
+@media(min-width:1021px) {
+  #hdr .bar {gap:clamp(9px,1.1vw,20px);align-items:flex-start;}
+  #hdr .nav {gap:clamp(12px,1.5vw,26px);margin-left:auto;}
+  #hdr .nav a {font-size:clamp(13px,1vw,16px);}
+  #hdr .ira-header-contacts {gap:4px;}
+}
+#hdr.ira-scrolled .bar {align-items:center;min-height:66px;}
+#hdr.ira-scrolled .nav,
+#hdr.ira-scrolled .ira-header-contacts {padding-top:0;}
+/* Zero shadows/lifts on green CTA hover: solid dark-blue only. */
+.btn-blue:hover,button.btn-blue:hover,a.btn-blue:hover,
+.btn-blue:focus-visible {
+  background:#1a2c5b;
+  border-color:#1a2c5b;
+  color:#fff;
+  box-shadow:none!important;
+  transform:none!important;
+}
+@media(hover:hover) and (pointer:fine){
+  .btn-blue:hover{transform:none!important;}
+}
+/* Layered hero photos: transitions leave original overlay and all copy untouched. */
+.cover .ira-hero-slide {
+  position:absolute;inset:-6% 0 0;width:100%;height:112%;
+  object-fit:cover;object-position:center;
+  z-index:0;opacity:0;
+  transition:opacity 1.45s ease-in-out,transform 8s linear;
+  transform:scale(1.025);
+  pointer-events:none;
+}
+.cover .ira-hero-slide.ira-show {opacity:1;transform:scale(1);}
+@media(prefers-reduced-motion:reduce) {
+  .cover .ira-hero-slide {transition:none!important;transform:none!important;}
+}
